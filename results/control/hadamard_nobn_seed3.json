@@ -1,0 +1,14 @@
+{
+ "arm": "hadamard_nobn",
+ "seed": 3,
+ "cfg": {
+  "head_init_mult": 0.6406520644964725,
+  "lr": 0.007466690863917887,
+  "weight_decay": 0.02785854041515858
+ },
+ "cfg_of": "kaiming_nobn",
+ "acc": 87.89,
+ "train_seconds": 227.39546077100385,
+ "diverged": false,
+ "final_loss": 0.18618610501289368
+}

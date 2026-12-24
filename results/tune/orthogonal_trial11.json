@@ -1,0 +1,13 @@
+{
+ "arm": "orthogonal",
+ "trial": 11,
+ "cfg": {
+  "lr": 0.0030060234388294238,
+  "weight_decay": 1.236312429784933e-05,
+  "head_init_mult": 0.9862292766940094
+ },
+ "acc": 88.06,
+ "train_seconds": 248.46884208499978,
+ "diverged": false,
+ "final_loss": 0.13633577525615692
+}

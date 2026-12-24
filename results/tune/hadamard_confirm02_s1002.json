@@ -1,0 +1,14 @@
+{
+ "arm": "hadamard",
+ "trial": 2,
+ "seed": 1002,
+ "cfg": {
+  "lr": 0.007828642795849536,
+  "weight_decay": 0.0016537202621651865,
+  "head_init_mult": 0.4408965080760523
+ },
+ "acc": 89.8,
+ "train_seconds": 239.20228613499967,
+ "diverged": false,
+ "final_loss": 0.16895821690559387
+}

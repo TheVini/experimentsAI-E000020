@@ -1,0 +1,21 @@
+{
+  "title": "E000020-r2: Hadamard and orthogonal convolution initializations vs He initialization on a CIFAR-10 CNN (revised version r2)",
+  "upload_type": "dataset",
+  "description": "Version 1 reported that orthogonal and randomized-Hadamard initialization of convolution kernels are equivalent to He initialization within 1.0 pp on a CIFAR-10 CNN, with a small shift confounded by a different tuned weight decay. We repeat it with independent tuning draws per arm at the full 30 epochs, three tuning seeds and a control that trains each treatment with the baseline's configuration. All four pre-registered comparisons are again equivalent within +-1.0 pp (TOST p < 1e-4): +0.23 and +0.24 pp with BatchNorm, -0.29 and +0.08 pp without; none is Holm-significant. The control gives -0.04 to +0.28 pp. The version 1 verdicts are replicated 4 of 4; the small shifts reported in v1 did not survive the stricter tuning. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "orthogonal initialization",
+    "Hadamard initialization",
+    "He initialization",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24"
+}

@@ -1,0 +1,6 @@
+arm: kaiming
+head_init_mult: 0.21457891264030635
+lr: 0.00983348195848297
+val_acc_mean3: 89.25333333333333
+val_acc_seed1000: 88.8
+weight_decay: 2.857898364444554e-05

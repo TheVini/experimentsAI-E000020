@@ -1,0 +1,13 @@
+{
+ "arm": "orthogonal_nobn",
+ "trial": 11,
+ "cfg": {
+  "lr": 0.0010108888484407575,
+  "weight_decay": 0.0003280057873237426,
+  "head_init_mult": 0.8091744103302255
+ },
+ "acc": 81.96,
+ "train_seconds": 269.7323967379998,
+ "diverged": false,
+ "final_loss": 0.39466845989227295
+}

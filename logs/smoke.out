@@ -1,0 +1,6 @@
+kaiming {'acc': 62.42, 'train_seconds': 10.616936312000007, 'diverged': False, 'final_loss': 1.1375694274902344}
+orthogonal {'acc': 62.84, 'train_seconds': 4.4924106670000015, 'diverged': False, 'final_loss': 1.1378283500671387}
+hadamard {'acc': 64.04, 'train_seconds': 4.564677931999995, 'diverged': False, 'final_loss': 1.1092417240142822}
+kaiming_nobn {'acc': 48.6, 'train_seconds': 3.861716016999992, 'diverged': False, 'final_loss': 1.5424060821533203}
+orthogonal_nobn {'acc': 47.4, 'train_seconds': 3.834104563999972, 'diverged': False, 'final_loss': 1.575277328491211}
+hadamard_nobn {'acc': 47.0, 'train_seconds': 3.8318438779999724, 'diverged': False, 'final_loss': 1.6121902465820312}

@@ -1,0 +1,14 @@
+{
+ "arm": "orthogonal",
+ "seed": 7,
+ "cfg": {
+  "head_init_mult": 0.21457891264030635,
+  "lr": 0.00983348195848297,
+  "weight_decay": 2.857898364444554e-05
+ },
+ "cfg_of": "kaiming",
+ "acc": 89.12,
+ "train_seconds": 311.16269158799696,
+ "diverged": false,
+ "final_loss": 0.14311692118644714
+}

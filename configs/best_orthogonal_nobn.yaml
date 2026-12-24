@@ -1,0 +1,6 @@
+arm: orthogonal_nobn
+head_init_mult: 0.8967703909997923
+lr: 0.004083262672634623
+val_acc_mean3: 87.06666666666666
+val_acc_seed1000: 86.86
+weight_decay: 0.007971859334717633

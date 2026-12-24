@@ -1,0 +1,13 @@
+{
+ "arm": "hadamard_nobn",
+ "trial": 11,
+ "cfg": {
+  "lr": 0.0005578367906995589,
+  "weight_decay": 7.289588015542006e-05,
+  "head_init_mult": 0.15305938164061808
+ },
+ "acc": 74.96,
+ "train_seconds": 263.2622252459987,
+ "diverged": false,
+ "final_loss": 0.645522952079773
+}

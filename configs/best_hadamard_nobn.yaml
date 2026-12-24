@@ -1,0 +1,6 @@
+arm: hadamard_nobn
+head_init_mult: 0.25746290220041024
+lr: 0.00383309927170573
+val_acc_mean3: 87.74
+val_acc_seed1000: 87.32
+weight_decay: 0.04810555277166225

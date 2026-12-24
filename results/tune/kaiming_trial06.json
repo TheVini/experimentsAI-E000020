@@ -1,0 +1,13 @@
+{
+ "arm": "kaiming",
+ "trial": 6,
+ "cfg": {
+  "lr": 0.0018973529404915192,
+  "weight_decay": 0.0020692820655881963,
+  "head_init_mult": 0.22036468086485786
+ },
+ "acc": 87.38,
+ "train_seconds": 260.379907217,
+ "diverged": false,
+ "final_loss": 0.16219562292099
+}

@@ -1,0 +1,6 @@
+arm: hadamard
+head_init_mult: 0.4408965080760523
+lr: 0.007828642795849536
+val_acc_mean3: 89.39999999999999
+val_acc_seed1000: 89.04
+weight_decay: 0.0016537202621651865
