@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | Version 1 is replicated under the stricter protocol (independent tuning draws per arm at 30 epochs, 3 tuning seeds): orthogonal and randomized-Hadamard convolution initializations are statistically equivalent to He initialization within +-1.0 pp, with and without BatchNorm, in all four comparisons (4 of 4 verdicts agree with v1). The small shifts of v1 shrink and none is Holm-significant any more (+0.23 and +0.24 pp with BatchNorm, -0.29 and +0.08 pp without), consistent with the v1 weight-decay confound. |
 | Concluded on | 2026-12-24 |
 | Fields that may benefit | neural network initialization, image classification |
-| Relevance at conclusion | 2.25 |
-| Relevance at last commit | 2.25 |
+| Relevance at conclusion | 2.13N 1 · E 3.5 · R 3 · T 1.25 · A 1.5 · C 2 |
+| Relevance at last commit | 2.13N 1 · E 3.5 · R 3 · T 1.25 · A 1.5 · C 2 |
 | DOI (Zenodo) | [10.5281/zenodo.25606086](https://doi.org/10.5281/zenodo.25606086) (all versions); v1.0.0: [10.5281/zenodo.25606087](https://doi.org/10.5281/zenodo.25606087) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000020](https://huggingface.co/datasets/Vigomba/experimentsAI-E000020) |
 <!-- END:index-row -->
@@ -26,7 +26,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-24 · ERS at conclusion: 2.25 · ERS at last commit: 2.25 · Total processing time: 17:11:08 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000020, whose results stay unchanged as version 1 · Plan pre-registered by commit `b4f2e91` (pushed to `origin/exp/E000020-r2` before the first tuning or final run).
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.25 to 2.13 (N 1.5 to 1.0). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-24 · ERS at conclusion: 2.13 · ERS at last commit: 2.13 · Total processing time: 17:11:08 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000020, whose results stay unchanged as version 1 · Plan pre-registered by commit `b4f2e91` (pushed to `origin/exp/E000020-r2` before the first tuning or final run).
 
 ## Why this revision exists
 
@@ -153,16 +155,16 @@ Control (exploratory): treatment trained with the baseline's tuned configuration
 
 ## 5. Relevance score
 
-Both dates: 2026-12-24. ERS = **2.25** (N 1.5, E 3.5, R 3.0, TRL 3 -> T 1.25, A 1.5, C 2.0).
+Both dates: 2026-12-24. ERS = **2.13** (N 1.0, E 3.5, R 3.0, TRL 3 -> T 1.25, A 1.5, C 2.0). Re-scored on 2026-12-27 (was 2.25): N novelty 1.5 to 1.0.
 
 | Criterion | Score | Justification |
 |---|---|---|
-| N novelty | 1.5 | {N_TXT} |
-| E evidence | 3.5 | {E_TXT} |
-| R reproducibility | 3.0 | {R_TXT} |
+| N novelty | 1.0 | Orthogonal initialization is classic; the 2026-12-24 searches (snippet-level) found a Hadamard-transform initialization scheme (Zhao et al. 2022, cited in arXiv:2505.12909), a Walsh-matrix initializer and Delta-Orthogonal kernels for very deep CNNs, but no study of randomized-Hadamard convolution kernels against orthogonal and He in a shallow BatchNorm and BatchNorm-free CNN with equivalence tests. Re-scored on 2026-12-27 from 1.5 to 1.0: the searches found a Hadamard-transform initialization scheme, a Walsh-matrix initializer and orthogonal kernels, so only the equivalence test on a shallow CNN is new, which is a known method on a new setting (anchor 1). Re-scored on 2026-12-27 from 1.5 to 1.0: the searches found a Hadamard-transform initialization scheme, a Walsh-matrix initializer and orthogonal kernels, so only the equivalence test on a shallow CNN is new, which is a known method on a new setting (anchor 1). |
+| E evidence | 3.5 | 10 seeds per arm, six arms, 12 independent tuning trials per arm at 30 epochs with 3 tuning seeds, Holm over 4 and TOST margin 1.0 pp; equivalence is confirmed in all four comparisons (TOST p < 1e-4) and replicates version 1 (4 of 4 verdicts agree); the shifts are +0.23, +0.24, -0.29 and +0.08 pp (d between -1.11 and +1.05, Holm p between 0.065 and 0.45); a control with the baseline configuration gives -0.04 to +0.28 pp. Limits: one small shallow network, one dataset. |
+| R reproducibility | 3.0 | Pinned uv.lock, committed code, plan pushed before the first run (commit b4f2e91), seeded Hadamard permutations, CIFAR-10 from torchvision; about 17 h of summed run time on one consumer GPU shared with other jobs; one-command script, but not run from a clean clone and not bit-deterministic. |
 | T readiness | TRL 3 (T = 1.25) | Experimental proof of concept on a small CNN. |
-| A applicability | 1.5 | {A_TXT} |
-| C timeliness | 2.0 | {C_TXT} |
+| A applicability | 1.5 | Directly usable as a practical rule: with BatchNorm in a shallow CNN, initialization scheme can be chosen for cost or convenience, and there is no accuracy gain to expect (practical limit: deep plain networks were not tested). |
+| C timeliness | 2.0 | Initialization schemes are a mature topic, with some 2025 activity on structured and transform-based initializations. |
 
 Search queries: "{SQ[0]}"; "{SQ[1]}".
 
@@ -170,16 +172,16 @@ Search queries: "{SQ[0]}"; "{SQ[1]}".
 
 ### 5.1 ERS validation: PASS
 
-`tools/validate_ers.py` run on 2026-12-24: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
-| E000016 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.0 | 2.43 |
-| E000017 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.0 | 3.0 | 2.35 |
 | E000018 | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 2.0 | 2.5 | 2.25 |
+| E000018-r2 | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.5 | 2.18 |
 | E000019 | 1.0 | 3.5 | 2.5 | 3 | 1.25 | 2.5 | 2.0 | 2.20 |
+| E000019-r2 | 1.0 | 3.0 | 3.0 | 3 | 1.25 | 2.0 | 2.5 | 2.13 |
 | E000020 | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 1.5 | 2.0 | 2.30 |
-| **E000020-r2 (this)** | 1.5 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.0 | 2.25 |
+| **E000020-r2 (this)** | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.0 | 2.13 |
 
 No failure and no warning.
 

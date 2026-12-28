@@ -56,6 +56,8 @@ revision_of:
   experiment: E000020
   reason: Tuning chose a different weight decay for the baseline and for the treatments, so the +0.5 pp cannot be attributed
     to the initialization alone; one tuning seed and a 15-epoch proxy.
+  verdict: replicated
+  verdict_detail: 4 of 4 equivalence verdicts agree; the v1 shift shrinks
 pros:
 - Orthogonal and Hadamard initializations stay equivalent to He within 1.0 pp in all four comparisons under a stricter, matched-tuning
   protocol
@@ -108,17 +110,19 @@ findings:
 ers:
   conclusion:
     date: '2026-12-24'
-    N: 1.5
+    N: 1.0
     E: 3.5
     R: 3.0
     trl: 3
     A: 1.5
     C: 2.0
     justification:
-      N: Orthogonal initialization is classic; the 2026-12-24 searches (snippet-level) found a Hadamard-transform initialization
+      N: 'Orthogonal initialization is classic; the 2026-12-24 searches (snippet-level) found a Hadamard-transform initialization
         scheme (Zhao et al. 2022, cited in arXiv:2505.12909), a Walsh-matrix initializer and Delta-Orthogonal kernels for
         very deep CNNs, but no study of randomized-Hadamard convolution kernels against orthogonal and He in a shallow BatchNorm
-        and BatchNorm-free CNN with equivalence tests.
+        and BatchNorm-free CNN with equivalence tests. Re-scored on 2026-12-27 from 1.5 to 1.0: the searches found a Hadamard-transform
+        initialization scheme, a Walsh-matrix initializer and orthogonal kernels, so only the equivalence test on a shallow
+        CNN is new, which is a known method on a new setting (anchor 1).'
       E: '10 seeds per arm, six arms, 12 independent tuning trials per arm at 30 epochs with 3 tuning seeds, Holm over 4 and
         TOST margin 1.0 pp; equivalence is confirmed in all four comparisons (TOST p < 1e-4) and replicates version 1 (4 of
         4 verdicts agree); the shifts are +0.23, +0.24, -0.29 and +0.08 pp (d between -1.11 and +1.05, Holm p between 0.065
@@ -134,19 +138,22 @@ ers:
     search_queries:
     - Hadamard matrix initialization convolutional neural network kernels compared with orthogonal and He initialization
     - orthogonal initialization convolutional network BatchNorm no benefit over He initialization CIFAR-10 shallow CNN
+    rescored_on: '2026-12-27'
   last_commit:
     date: '2026-12-24'
-    N: 1.5
+    N: 1.0
     E: 3.5
     R: 3.0
     trl: 3
     A: 1.5
     C: 2.0
     justification:
-      N: Orthogonal initialization is classic; the 2026-12-24 searches (snippet-level) found a Hadamard-transform initialization
+      N: 'Orthogonal initialization is classic; the 2026-12-24 searches (snippet-level) found a Hadamard-transform initialization
         scheme (Zhao et al. 2022, cited in arXiv:2505.12909), a Walsh-matrix initializer and Delta-Orthogonal kernels for
         very deep CNNs, but no study of randomized-Hadamard convolution kernels against orthogonal and He in a shallow BatchNorm
-        and BatchNorm-free CNN with equivalence tests.
+        and BatchNorm-free CNN with equivalence tests. Re-scored on 2026-12-27 from 1.5 to 1.0: the searches found a Hadamard-transform
+        initialization scheme, a Walsh-matrix initializer and orthogonal kernels, so only the equivalence test on a shallow
+        CNN is new, which is a known method on a new setting (anchor 1).'
       E: '10 seeds per arm, six arms, 12 independent tuning trials per arm at 30 epochs with 3 tuning seeds, Holm over 4 and
         TOST margin 1.0 pp; equivalence is confirmed in all four comparisons (TOST p < 1e-4) and replicates version 1 (4 of
         4 verdicts agree); the shifts are +0.23, +0.24, -0.29 and +0.08 pp (d between -1.11 and +1.05, Holm p between 0.065
@@ -162,3 +169,4 @@ ers:
     search_queries:
     - Hadamard matrix initialization convolutional neural network kernels compared with orthogonal and He initialization
     - orthogonal initialization convolutional network BatchNorm no benefit over He initialization CIFAR-10 shallow CNN
+    rescored_on: '2026-12-27'
